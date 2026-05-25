@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Колесо фортуны — MVP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="badge">MVP для GitHub Pages</p>
+        <h1>Колесо фортуны</h1>
+        <p class="subtitle">Добавь варианты, крути колесо и получай случайный результат.</p>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="wheel-card">
+        <div class="pointer"></div>
+        <canvas id="wheel" width="720" height="720" aria-label="Колесо фортуны"></canvas>
+        <button id="spinBtn" class="spin-btn">Крутить</button>
+      </div>
+
+      <aside class="panel">
+        <h2>Настройки</h2>
+        <label for="itemsInput">Секторы колеса</label>
+        <textarea id="itemsInput" rows="9" spellcheck="false"></textarea>
+        <div class="actions">
+          <button id="updateBtn" class="secondary">Обновить колесо</button>
+          <button id="resetBtn" class="ghost">Сбросить</button>
+        </div>
+
+        <div class="result-box">
+          <span>Результат</span>
+          <strong id="resultText">—</strong>
+        </div>
+
+        <div class="history">
+          <div class="history-title">
+            <h3>История</h3>
+            <button id="clearHistoryBtn">Очистить</button>
+          </div>
+          <ol id="historyList"></ol>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <p>Выпало:</p>
+      <h2 id="modalResult">—</h2>
+      <button id="closeModalBtn">Отлично</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
